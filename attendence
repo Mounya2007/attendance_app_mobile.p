@@ -1,0 +1,56 @@
+import math
+
+# Functions
+def calculate_needed_classes(current, total, target):
+    """Calculate the minimum classes to reach a target percentage."""
+    return math.ceil((target * total - 100 * current) / (100 - target))
+
+def calculate_bunkable_classes(current, total, required):
+    """Calculate the maximum classes you can bunk while maintaining required percentage."""
+    return math.floor((100 * current - required * total) / required)
+
+# Logos / Emojis
+HEADER = "📊🎓✨ Attendance Tracker ✨🎓📊"
+WARNING = "⚠️"
+DETAIN = "🚨"
+GOOD = "✅"
+INFO = "ℹ️"
+INPUT_CLASS = "📚"
+INPUT_ATTEND = "📝"
+INPUT_PERCENT = "🎯"
+BUNK = "😎🛌"
+ALERT = "🔥"
+
+# Welcome Header
+print(HEADER)
+print("-------------------------------------------------\n")
+
+# User Inputs
+total_classes = int(input(f"{INPUT_CLASS} Enter total classes conducted so far: "))
+attended_classes = int(input(f"{INPUT_ATTEND} Enter classes you have attended: "))
+required_percentage = float(input(f"{INPUT_PERCENT} Enter required attendance percentage (e.g., 75): "))
+
+# Calculate current attendance
+current_percentage = (attended_classes / total_classes) * 100
+print("\n-------------------------------------------------")
+print(f"{INFO} Current Attendance: {current_percentage:.2f}%")
+
+# Attendance Analysis
+if current_percentage < 65:
+    print(f"{DETAIN} DETENTION RISK! (Below 65%)")
+    needed = calculate_needed_classes(attended_classes, total_classes, 65)
+    print(f"{ALERT} You must attend at least {needed} consecutive classes to reach 65%! {DETAIN}")
+
+elif current_percentage < required_percentage:
+    print(f"{WARNING} Attendance below required percentage ({required_percentage}%)")
+    needed = calculate_needed_classes(attended_classes, total_classes, required_percentage)
+    print(f"{INFO} You need to attend {needed} more classes to reach {required_percentage}% {INPUT_ATTEND}")
+
+else:
+    print(f"{GOOD} Attendance is safe! 🎉")
+    bunk = calculate_bunkable_classes(attended_classes, total_classes, required_percentage)
+    print(f"{BUNK} You can bunk up to {bunk} classes and still maintain {required_percentage}% {GOOD}")
+
+print("\n-------------------------------------------------")
+print("💡 Stay consistent, attend your classes, and shine! 🌟🎓")
+print("-------------------------------------------------")
